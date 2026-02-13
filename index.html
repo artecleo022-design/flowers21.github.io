@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Poppins', 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 60px;
+            color: rgba(255, 20, 147, 0.3);
+            animation: float-hearts 8s infinite ease-in-out;
+        }
+
+        @keyframes float-hearts {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        .heart-float:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart-float:nth-child(2) { left: 80%; animation-delay: 2s; }
+        .heart-float:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .heart-float:nth-child(4) { left: 70%; animation-delay: 6s; }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        /* Decorative flowers container */
+        .flowers-container {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            height: 300px;
+        }
+
+        /* Left flowers */
+        .flowers-left, .flowers-right {
+            position: relative;
+            width: 150px;
+            height: 300px;
+        }
+
+        /* Heart flower shape */
+        .flower {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+        }
+
+        .flower.red {
+            color: #ff1744;
+        }
+
+        .flower.red-dark {
+            color: #d81b60;
+        }
+
+        .petal {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: currentColor;
+            border-radius: 50% 50% 50% 0;
+            transform-origin: 0 100%;
+        }
+
+        /* Heart flower petals arrangement */
+        .flower .petal:nth-child(1) { transform: rotate(0deg) translateY(-30px); }
+        .flower .petal:nth-child(2) { transform: rotate(45deg) translateY(-30px); }
+        .flower .petal:nth-child(3) { transform: rotate(90deg) translateY(-30px); }
+        .flower .petal:nth-child(4) { transform: rotate(135deg) translateY(-30px); }
+        .flower .petal:nth-child(5) { transform: rotate(180deg) translateY(-30px); }
+        .flower .petal:nth-child(6) { transform: rotate(225deg) translateY(-30px); }
+        .flower .petal:nth-child(7) { transform: rotate(270deg) translateY(-30px); }
+        .flower .petal:nth-child(8) { transform: rotate(315deg) translateY(-30px); }
+
+        .flower-center {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Leaf */
+        .leaf {
+            position: absolute;
+            width: 12px;
+            height: 30px;
+            background: #2d7c2d;
+            border-radius: 50% 0;
+            transform-origin: bottom center;
+        }
+
+        .leaf.left-leaf {
+            left: 30%;
+            bottom: 20px;
+            transform: rotate(-25deg);
+        }
+
+        .leaf.right-leaf {
+            right: 30%;
+            bottom: 20px;
+            transform: rotate(25deg);
+        }
+
+        /* Left flowers positioning */
+        .flowers-left .flower:nth-child(1) { top: 0; left: 20px; animation: sway 3s infinite ease-in-out; }
+        .flowers-left .flower:nth-child(2) { top: 80px; left: 50px; animation: sway 3.5s infinite ease-in-out; }
+        .flowers-left .flower:nth-child(3) { top: 160px; left: 10px; animation: sway 4s infinite ease-in-out; }
+        .flowers-left .leaf { left: 35px; }
+
+        /* Right flowers positioning */
+        .flowers-right .flower:nth-child(1) { top: 0; right: 20px; animation: sway 3s infinite ease-in-out reverse; }
+        .flowers-right .flower:nth-child(2) { top: 80px; right: 50px; animation: sway 3.5s infinite ease-in-out reverse; }
+        .flowers-right .flower:nth-child(3) { top: 160px; right: 10px; animation: sway 4s infinite ease-in-out reverse; }
+        .flowers-right .leaf { right: 35px; transform: rotate(-25deg) scaleX(-1); }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(10px) rotate(2deg); }
+        }
+
+        /* Main text */
+        .greeting {
+            font-size: 52px;
+            color: #ff1744;
+            font-weight: 900;
+            margin: 20px 0;
+            text-shadow: 0 0 30px rgba(255, 23, 68, 0.8), 0 0 60px rgba(255, 23, 68, 0.5);
+            letter-spacing: 3px;
+            animation: glow-text 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-text {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 23, 68, 0.8), 0 0 60px rgba(255, 23, 68, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 23, 68, 1), 0 0 80px rgba(255, 23, 68, 0.8); }
+        }
+
+        .greeting-heart {
+            display: inline-block;
+            animation: pulse-heart 1.2s infinite;
+        }
+
+        @keyframes pulse-heart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .message {
+            font-size: 20px;
+            color: #ffb3ba;
+            margin: 15px 0;
+            font-style: italic;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            animation: fade-in-text 1.5s ease-out;
+        }
+
+        @keyframes fade-in-text {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .special-text {
+            font-size: 18px;
+            color: #ff69b4;
+            margin: 20px 0;
+            font-weight: 700;
+            animation: bounce-text 2.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce-text {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Buttons */
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff1744, #e91e63);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 23, 68, 0.8);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffb3ba;
+            border: 2px solid #ff1744;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 23, 68, 0.3);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 23, 68, 0.5);
+        }
+
+        .message-display {
+            margin-top: 40px;
+            font-size: 24px;
+            color: #ff69b4;
+            min-height: 80px;
+            font-weight: 500;
+            padding: 25px 30px;
+            border-radius: 15px;
+            background: rgba(255, 23, 68, 0.08);
+            line-height: 1.8;
+            letter-spacing: 1px;
+            font-style: italic;
+            animation: fade-in-out 5s ease-in-out infinite;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fade-in-out {
+            0% { opacity: 0; transform: translateY(10px); }
+            5% { opacity: 1; transform: translateY(0); }
+            90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+
+        /* Message Logo/Modal */
+        .message-logo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.95), rgba(233, 30, 99, 0.95));
+            border-radius: 30px;
+            padding: 40px 50px;
+            max-width: 500px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 20px 60px rgba(255, 23, 68, 0.5);
+            border: 3px solid #ff1744;
+            backdrop-filter: blur(10px);
+            animation: open-message 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .message-logo.hidden {
+            animation: close-message 0.5s ease backwards;
+        }
+
+        @keyframes open-message {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-10deg); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes close-message {
+            0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0) rotate(10deg); opacity: 0; }
+        }
+
+        .message-logo-content {
+            color: white;
+            font-size: 20px;
+            line-height: 1.8;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .message-logo-image {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: image-appear 0.6s ease-out;
+        }
+
+        @keyframes image-appear {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .message-logo-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .message-logo-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .message-logo::before {
+            content: '💝';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            animation: bounce-gift 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce-gift {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay:not(.hidden) {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .small-heart {
+            display: inline-block;
+            color: #ff1744;
+            font-size: 14px;
+            margin: 0 5px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* TULIPS */
+        .tulips-arrangement {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 10px;
+            height: 380px;
+            position: relative;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+        }
+
+        /* Bouquet wrapper */
+        .tulips-arrangement::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 140px;
+            background: linear-gradient(135deg, rgba(45,124,45,0.25), rgba(61,154,61,0.25));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 0 0 60px 60px;
+            z-index: 0;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Decorative ribbon */
+        .tulips-arrangement::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 35px;
+            background: linear-gradient(90deg, #ffb3ba, #ff69b4, #ffb3ba);
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 20px;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .tulip {
+            position: relative;
+            width: 90px;
+            height: 180px;
+            animation: tulip-sway 3.5s ease-in-out infinite;
+            z-index: 10;
+            margin: 0 -18px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+        }
+        
+
+        .tulip:nth-child(1) { animation-delay: 0s; z-index: 12; }
+        .tulip:nth-child(2) { animation-delay: 0.5s; z-index: 11; }
+        .tulip:nth-child(3) { animation-delay: 1s; z-index: 12; }
+
+        @keyframes tulip-sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        /* Tulip stem */
+        .tulip-stem {
+            position: absolute;
+            width: 4px;
+            height: 150px;
+            background: linear-gradient(to top, #1b5e20, #388e3c, #4caf50);
+            left: 43px;
+            bottom: 0;
+            border-radius: 50%;
+            box-shadow: inset -2px 0 5px rgba(0,0,0,0.2), 2px 0 5px rgba(255,255,255,0.1);
+        }
+
+        /* Tulip leaves */
+        .tulip-leaf {
+            position: absolute;
+            width: 12px;
+            height: 120px;
+            background: linear-gradient(to top, #1b5e20, #388e3c, #66bb6a);
+            left: 20px;
+            bottom: 15px;
+            border-radius: 50% 50% 40% 40%;
+            transform: rotate(-20deg);
+            box-shadow: inset -3px 0 8px rgba(0,0,0,0.2), 2px 0 4px rgba(255,255,255,0.15);
+        }
+
+        .tulip-leaf:nth-child(2) {
+            left: 58px;
+            transform: rotate(20deg);
+        }
+
+        /* Tulip petals */
+        .tulip-petals {
+            position: absolute;
+            width: 90px;
+            height: 110px;
+            bottom: 150px;
+            left: 0;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .petal-part {
+            position: absolute;
+            width: 50px;
+            height: 85px;
+            border-radius: 50% 50% 40% 40%;
+            top: 0;
+            left: 20px;
+            box-shadow: inset -3px -3px 10px rgba(0,0,0,0.15), inset 2px 2px 8px rgba(255,255,255,0.3);
+        }
+
+        .petal-part:nth-child(1) {
+            background: radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.5), currentColor);
+            z-index: 3;
+            opacity: 1;
+        }
+
+        .petal-part:nth-child(2) {
+            background: currentColor;
+            transform: rotateY(25deg) rotateZ(-18deg);
+            z-index: 1;
+            left: 8px;
+            opacity: 0.85;
+        }
+
+        .petal-part:nth-child(3) {
+            background: currentColor;
+            transform: rotateY(-25deg) rotateZ(18deg);
+            z-index: 1;
+            left: 32px;
+            opacity: 0.85;
+        }
+
+        /* Tulip colors */
+        .tulip.red .petal-part { color: #ff1744; }
+        .tulip.pink .petal-part { color: #ff69b4; }
+        .tulip.dark-red .petal-part { color: #d81b60; }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg">
+        <div class="heart-float">♥</div>
+        <div class="heart-float">♥</div>
+        <div class="heart-float">♥</div>
+        <div class="heart-float">♥</div>
+    </div>
+
+    <div class="container">
+        <!-- Tulips arrangement at top -->
+        <div class="tulips-arrangement">
+            <div class="tulip red">
+                <div class="tulip-stem"></div>
+                <div class="tulip-leaf"></div>
+                <div class="tulip-leaf"></div>
+                <div class="tulip-petals">
+                    <div class="petal-part"></div>
+                    <div class="petal-part"></div>
+                    <div class="petal-part"></div>
+                </div>
+            </div>
+            <div class="tulip pink">
+                <div class="tulip-stem"></div>
+                <div class="tulip-leaf"></div>
+                <div class="tulip-leaf"></div>
+                <div class="tulip-petals">
+                    <div class="petal-part"></div>
+                    <div class="petal-part"></div>
+                    <div class="petal-part"></div>
+                </div>
+            </div>
+            <div class="tulip dark-red">
+                <div class="tulip-stem"></div>
+                <div class="tulip-leaf"></div>
+                <div class="tulip-leaf"></div>
+                <div class="tulip-petals">
+                    <div class="petal-part"></div>
+                    <div class="petal-part"></div>
+                    <div class="petal-part"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="greeting">
+            Happy Valentine's Day <span class="greeting-heart">❤️</span>
+        </div>
+
+        <div class="message">
+            I Love You So Much Yvonne 
+        </div>
+
+        <div class="special-text">
+            <span class="small-heart">♥</span>
+            YVONNE P. ECLEO
+            <span class="small-heart">♥</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-container">
+            <button class="btn-primary" onclick="openMessage()">
+                💌 Open Gift
+            </button>
+            <button class="btn-secondary" onclick="celebrate()">
+                ✨ Celebrate
+            </button>
+        </div>
+
+        <!-- Message Logo (Modal) -->
+        <div class="message-logo hidden" id="messageLogo">
+            <img src="80cf6302-51e1-4688-b7a7-94c3fa37846d.jpg" alt="Yvonne" class="message-logo-image" id="logoImage">
+            <div class="message-logo-content" id="logoContent"></div>
+            <button class="message-logo-close" onclick="closeMessage()">Close ❤️</button>
+        </div>
+
+        <!-- Overlay for modal -->
+        <div id="overlay" class="overlay hidden" onclick="closeMessage()"></div>
+    </div>
+
+    <script>
+        const sweetMessage = "Happy valentines day sa akong pinaka gwapa nga asawa sa tibook kalibutan,<br> ahm gusto lang nako iingon sa imoha love nga bisan paman layo ta love na love gyud kaau tika, paningkamotan gyud tika love taman sa taman kay kabalo gyud ang ginoo love og unsa tika ka love, mahal na mahal kita bby hoping one day ikaw na gyud akong ma pa kaslan e ampo gyud ko na kay Lord og taman taman nga ikaw lang gyud palagi, thank you so much love sa tanan tanan sa pag tinabangay sakoa, ilove you love , i miss you so much. HAPPY VALENTINE'S DAY love.💕";
+
+        function openMessage() {
+            document.getElementById('messageLogo').classList.remove('hidden');
+            document.getElementById('overlay').classList.remove('hidden');
+            document.getElementById('logoContent').innerHTML = sweetMessage;
+        }
+
+        function closeMessage() {
+            document.getElementById('messageLogo').classList.add('hidden');
+            document.getElementById('overlay').classList.add('hidden');
+        }
+
+        function celebrate() {
+            const colors = ['#ff1744', '#e91e63', '#f50057', '#c2185b', '#ff69b4'];
+            let particles = '';
+            
+            for (let i = 0; i < 20; i++) {
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const delay = Math.random() * 0.5;
+                particles += `<div style="position:fixed;left:${x}%;top:${y}%;font-size:30px;animation:float-hearts 2s ${delay}s forwards;pointer-events:none;z-index:100;">💕</div>`;
+            }
+            
+            document.body.innerHTML += particles;
+        }
+
+        // Initial greeting
+        setTimeout(() => {
+            console.log('Page loaded - ready to open gift');
+        }, 500);
+    </script>
+</body>
+</html>
